@@ -1,4 +1,4 @@
-import React, { ReactNode, createContext, createElement, isValidElement, useContext, useRef, useState } from 'react'
+import React, { ReactNode, createContext, createElement, isValidElement, useContext, useEffect, useRef, useState } from 'react'
 import { Image, Modal, Pressable, ScrollView, Text, TextInput, View, ViewStyle, useWindowDimensions } from 'react-native'
 import { Art, ArtName, Px, Type } from './theme'
 import { useNav } from './nav'
@@ -102,18 +102,23 @@ export const KeyValue = ({ k, v, color = Px.brown }: { k: string; v: string; col
 )
 
 /** Old-dialog text field. Orange border and hard shadow while focused. */
-export function PixelField({ value, onChange, label, placeholder = '', keyboard = 'default', error, multiline, style }: {
+export function PixelField({ value, onChange, label, placeholder = '', keyboard = 'default', error, multiline, style, secure, autoFocus, onSubmit }: {
   value: string; onChange: (s: string) => void; label: string; placeholder?: string
   keyboard?: 'default' | 'decimal-pad' | 'number-pad' | 'email-address' | 'url'; error?: string | null; multiline?: boolean; style?: ViewStyle
+  secure?: boolean; autoFocus?: boolean; onSubmit?: () => void
 }) {
   const [focused, setFocused] = useState(false)
+  const input = useRef<TextInput>(null)
+  // After mount, so a dialog's focus trap (which focuses the dialog first) doesn't take it back.
+  useEffect(() => { if (!autoFocus) return; const t = setTimeout(() => input.current?.focus(), 50); return () => clearTimeout(t) }, [])
   return (
     <View style={[{ gap: 4 }, style]}>
       {!!label && <Label>{label}</Label>}
       <TextInput
-        value={value} onChangeText={onChange} placeholder={placeholder} placeholderTextColor={Px.muted} multiline={multiline}
+        ref={input} value={value} onChangeText={onChange} placeholder={placeholder} placeholderTextColor={Px.muted} multiline={multiline}
         keyboardType={keyboard} inputMode={keyboard === 'decimal-pad' ? 'decimal' : keyboard === 'number-pad' ? 'numeric' : undefined}
-        aria-label={label || placeholder}
+        aria-label={label || placeholder} secureTextEntry={secure} onSubmitEditing={onSubmit}
+        autoCapitalize={secure ? 'none' : undefined} autoCorrect={secure ? false : undefined}
         onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
         style={[Type.body, frame(Px.creamLight, error ? Px.red : focused ? Px.orange : Px.brown), focused ? shadow(3) : {},
           { minHeight: 44, paddingHorizontal: 8, paddingVertical: 10, outlineStyle: 'none' } as any]}

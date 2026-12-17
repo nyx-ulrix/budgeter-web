@@ -5,6 +5,7 @@ import { Fonts, Glyphs, Px, Type } from './src/ui/theme'
 import { Avatar, Chip, Glyph, Small, Window, useWide } from './src/ui/components'
 import { NavProvider, Tab, useNav } from './src/ui/nav'
 import { ScannerProvider, useScanner } from './src/ocr/scanner'
+import { KeyPromptHost } from './src/ai/KeyPrompt'
 import { store, useAppState } from './src/data/store'
 import { snapshot } from './src/data/ledger'
 import { startSync, queueSync } from './src/sync/sheets'
@@ -80,6 +81,7 @@ function Root() {
           {nav.stack.length === 0 && <BottomBar />}
         </>}
         <ScanningOverlay />
+        <KeyPromptHost />
       </View>
     </ScannerProvider>
   )

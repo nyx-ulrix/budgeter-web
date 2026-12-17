@@ -1,5 +1,6 @@
 import React, { createContext, createElement, ReactNode, useContext, useRef, useState } from 'react'
 import { Ai, parse } from '../ai/ai'
+import { needAi } from '../ai/KeyPrompt'
 import type { ParsedReceipt } from '../core/receipt'
 import * as ReceiptText from '../core/receiptText'
 import { store } from '../data/store'
@@ -49,7 +50,8 @@ export function ScannerProvider({ children, onResult }: { children: ReactNode; o
     try {
       const st = store.get()
       const fallback = activeTrip(st)?.currency ?? currency(st)
-      const provider = Ai.active()
+      // A login that lost its key (site data cleared) asks for it again; no login at all reads offline.
+      const provider = Ai.active() && (await needAi())
       let text = ''
       const readText = async () => (text ||= await ocr(file, setStatus))
       let receipt: ParsedReceipt

@@ -3,6 +3,7 @@ import { Pressable, Text, View } from 'react-native'
 import { todayIso } from '../core/budget'
 import { MACROS, fmtMacro, macro, macroReport, sumMacros } from '../core/macros'
 import { Ai } from '../ai/ai'
+import { needAi } from '../ai/KeyPrompt'
 import { FoodHit, UNITS, aiMacros, gramsOf, lookupFood, scaleMacros } from '../ai/food'
 import { money } from '../core/money'
 import { currency, macroTarget, macrosOn, mealsOn, unloggedFood } from '../data/ledger'
@@ -207,8 +208,8 @@ export function MealDialog({ st, meal, onDone }: { st: AppState; meal: Meal; onD
       ))}
       <PixelButton text={all ? 'Only what I track' : 'All nutrients'} kind="secondary" onPress={() => setAll(!all)} />
       <Rule />
-      {!ai ? <Small>Set up AI in Profile (the same one that reads receipts) to look up macros.</Small> : <>
-        <Label>{`Look up with AI (${ai.label})`}</Label>
+      <>
+        <Label>{ai ? `Look up with AI (${ai.label})` : 'Look up with AI'}</Label>
         <PixelField value={query} onChange={setQuery} label="" placeholder={name.trim() || 'Whey protein, flat white, rice'} />
         <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
           <PixelField value={amount} onChange={setAmount} label="Amount eaten" keyboard="decimal-pad" error={n == null || n <= 0 ? 'Enter an amount' : null} style={{ flex: 1 }} />
@@ -223,7 +224,7 @@ export function MealDialog({ st, meal, onDone }: { st: AppState; meal: Meal; onD
           </View>
         </View>
         <PixelButton text={busy === 'look' ? 'Looking up…' : 'Look up'} kind="secondary" enabled={!busy && !!(query.trim() || name.trim())}
-          onPress={() => run('look', async () => setHits(await lookupFood(ai, query.trim() || name.trim())))} />
+          onPress={() => run('look', async () => { const p = await needAi(); if (p) setHits(await lookupFood(p, query.trim() || name.trim())) })} />
         {hits?.length === 0 && <Small>No matches. Try other words.</Small>}
         {hits?.map((h, i) => (
           <Pressable key={i} role="button" aria-label={`Add ${h.name}`} style={{ gap: 2, minHeight: 44, paddingVertical: 4 }} onPress={() => {
@@ -237,9 +238,9 @@ export function MealDialog({ st, meal, onDone }: { st: AppState; meal: Meal; onD
           </Pressable>
         ))}
         <PixelButton text={busy === 'ai' ? 'Asking AI…' : 'Fill all from the name'} kind="secondary" enabled={!busy && !!name.trim()}
-          onPress={() => run('ai', async () => { setValues(toText(await aiMacros(ai, name.trim()))); setNote('Filled by AI: check the numbers.') })} />
+          onPress={() => run('ai', async () => { const p = await needAi(); if (!p) return; setValues(toText(await aiMacros(p, name.trim()))); setNote('Filled by AI: check the numbers.') })} />
         <Small>Look up adds a matching food per amount (tap several to build a recipe). Fill all estimates the whole name, e.g. "2 eggs and toast". Each uses one AI request.</Small>
-      </>}
+      </>
       {note && <Small color={Px.green}>{note}</Small>}
       {err && <Small color={Px.red}>! {err}</Small>}
       <Rule />

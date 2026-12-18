@@ -1,7 +1,20 @@
 {
-  "1": "BudgetScreen.tsx",
-  "3": "ai.ts",
+  "0": "sheets.ts",
+  "1": "ledger.ts",
+  "2": "PlannedScreen.tsx",
+  "3": "MacrosScreen.tsx",
+  "4": "ExpenseScreen.tsx",
+  "5": "client.ts",
+  "6": "MonthBar.tsx",
   "7": "Budgeter Web",
+  "8": "state.ts",
+  "9": "dependencies",
+  "10": "expo",
+  "11": "core.test.ts",
+  "12": "Tutorials and how-to guides",
+  "13": "Reference",
+  "14": "troubleshooting.md",
+  "15": "ref_node_assert",
   "16": "AGENTS.md",
   "18": "tsconfig.json"
 }

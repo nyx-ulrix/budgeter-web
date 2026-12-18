@@ -1,57 +1,62 @@
-# Graph Report - budgeter-web  (2026-11-11)
+# Graph Report - budgeter-web  (2026-12-18)
 
 ## Corpus Check
-- 50 files · ~50,280 words
+- 55 files · ~136,830 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 7 file(s) not represented in the graph (top: .ttf 4, (none) 3)
 
 ## Summary
-- 681 nodes · 2918 edges · 12 communities
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 23 edges (avg confidence: 0.84)
+- 696 nodes · 2448 edges · 18 communities (16 shown, 2 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 24 edges (avg confidence: 0.62)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `15ff362c`
+- Built from commit: `d2dcace7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- App.tsx
-- BudgetScreen.tsx
-- ai.ts
-- TripScreen.tsx
+- sheets.ts
+- ledger.ts
+- PlannedScreen.tsx
+- MacrosScreen.tsx
 - ExpenseScreen.tsx
+- client.ts
+- MonthBar.tsx
 - Budgeter Web
 - state.ts
-- package.json
+- dependencies
 - expo
-- ExpenseScreen.tsx
+- core.test.ts
+- Tutorials and how-to guides
+- Reference
+- troubleshooting.md
+- ref_node_assert
 - AGENTS.md
 - tsconfig.json
 
 ## God Nodes (most connected - your core abstractions)
-1. `Small()` - 61 edges
-2. `ExpenseScreen()` - 55 edges
-3. `PixelButton()` - 52 edges
-4. `todayIso()` - 42 edges
-5. `HomeScreen()` - 41 edges
-6. `money()` - 40 edges
-7. `Body()` - 39 edges
-8. `useAppState()` - 38 edges
-9. `BudgetScreen()` - 38 edges
-10. `currency()` - 36 edges
+1. `money()` - 40 edges
+2. `useAppState()` - 38 edges
+3. `todayIso()` - 36 edges
+4. `currency()` - 34 edges
+5. `useNav()` - 31 edges
+6. `periodOf()` - 29 edges
+7. `parseMoney()` - 28 edges
+8. `snapshot` - 28 edges
+9. `ExpenseScreen()` - 28 edges
+10. `plain()` - 21 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `App()` --calls--> `finishOpenRouter()`  [EXTRACTED]
   App.tsx → src/ai/openrouter.ts
+- `App()` --calls--> `startSync()`  [EXTRACTED]
+  App.tsx → src/sync/sheets.ts
+- `renewOnTap()` --calls--> `queueSync()`  [EXTRACTED]
+  App.tsx → src/sync/sheets.ts
 - `Root()` --calls--> `todayIso()`  [EXTRACTED]
   App.tsx → src/core/budget.ts
 - `Root()` --calls--> `syncDatePaid()`  [EXTRACTED]
   App.tsx → src/data/actions.ts
-- `Root()` --calls--> `useAppState()`  [EXTRACTED]
-  App.tsx → src/data/store.ts
-- `Root()` --calls--> `useDate()`  [EXTRACTED]
-  App.tsx → src/date/client.ts
 
 ## Import Cycles
 - None detected.
@@ -60,47 +65,63 @@
 - **Shared date budget on Firebase** — readme_date_budget, readme_firebase_project, readme_datebudget_site, readme_firebase_api_key [EXTRACTED 0.90]
 - **Cross-device sync of Budgeter data** — readme_google_sheets_sync, readme_sync_tab, readme_records_sync_format, readme_last_change_wins [EXTRACTED 0.90]
 
-## Communities (12 total, 0 thin omitted)
+## Communities (18 total, 2 thin omitted)
 
-### Community 0 - "App.tsx"
-Cohesion: 0.08
-Nodes (44): App(), BottomBar(), renewOnTap(), Root(), SideBar(), TABS, editSetup(), setSync() (+36 more)
+### Community 0 - "sheets.ts"
+Cohesion: 0.18
+Nodes (23): personLabel(), addTab(), append(), batchUpdate(), col(), createSpreadsheet(), existingTabs(), findSpreadsheet() (+15 more)
 
-### Community 1 - "BudgetScreen.tsx"
+### Community 1 - "ledger.ts"
 Cohesion: 0.06
-Nodes (106): addDays(), clamp(), Day, daysBetween(), daySpend, epochDay(), fromEpochDay(), inPeriod() (+98 more)
+Nodes (100): addDays(), clamp(), Day, daysBetween(), DaySpend, epochDay(), fromEpochDay(), inPeriod() (+92 more)
 
-### Community 3 - "ai.ts"
-Cohesion: 0.07
-Nodes (58): Ai, chat(), http(), keyOf(), models(), preset, PRESETS, Provider (+50 more)
+### Community 2 - "PlannedScreen.tsx"
+Cohesion: 0.09
+Nodes (58): todayIso(), div(), money(), parseMoney(), plain(), buyNow(), deletePlanned(), savePlanned() (+50 more)
 
-### Community 4 - "TripScreen.tsx"
-Cohesion: 0.10
-Nodes (114): screen(), ScanningOverlay(), Toolbar(), PACE_LABEL, todayIso(), money(), parseMoney(), plain() (+106 more)
+### Community 3 - "MacrosScreen.tsx"
+Cohesion: 0.06
+Nodes (69): Ai, chat(), http(), models(), parse(), Preset, PRESETS, Provider (+61 more)
 
-### Community 5 - "ExpenseScreen.tsx"
+### Community 4 - "ExpenseScreen.tsx"
+Cohesion: 0.06
+Nodes (105): App(), BottomBar(), renewOnTap(), Root(), ScanningOverlay(), SideBar(), TABS, Toolbar() (+97 more)
+
+### Community 5 - "client.ts"
 Cohesion: 0.08
-Nodes (42): db(), key(), Secrets, Budget, create(), dateState, dec(), decFields() (+34 more)
+Nodes (47): keyOf(), db(), key(), Secrets, addTx(), api(), Budget, create() (+39 more)
+
+### Community 6 - "MonthBar.tsx"
+Cohesion: 0.23
+Nodes (14): DEFAULT_CATEGORIES, alertColor(), barTotal(), CategoryColors, freeAndTarget(), MONTH_BLOCKS, MonthBar(), monthBlocks() (+6 more)
 
 ### Community 7 - "Budgeter Web"
 Cohesion: 0.07
-Nodes (23): EAS build, submit, update, Expo dev commands (install, lint, tsc, doctor), Expo / React Native mobile app guidance, Expo Router navigation (src/app), Budgeter Android app, Budgeter Web, Data, Date budget (+15 more)
+Nodes (29): Continuous Native Generation, EAS build, submit, update, Expo dev commands (install, lint, tsc, doctor), Fetch versioned Expo docs, do not trust training data, Expo / React Native mobile app guidance, Expo Router navigation (src/app), Budgeter Android app, Budgeter Web (+21 more)
 
 ### Community 8 - "state.ts"
-Cohesion: 0.05
-Nodes (72): DEFAULT_TRACKED, payTripCost(), state(), txn(), canon(), Categories, encodeRecord(), mergeRemote() (+64 more)
+Cohesion: 0.09
+Nodes (46): finishSetup(), saveTripCost(), state(), txn(), canon(), Categories, encodeRecord(), mergeRemote() (+38 more)
 
-### Community 9 - "package.json"
-Cohesion: 0.06
-Nodes (49): dependencies, expo@~57.0.28, expo-font@~57.0.4, @expo/metro-runtime@~57.0.16, expo-status-bar@~57.0.1, react@19.2.3, react-dom@19.2.3, react-native@0.86.3 (+41 more)
+### Community 9 - "dependencies"
+Cohesion: 0.05
+Nodes (37): expo, expo-font, @expo/metro-runtime, expo-status-bar, dependencies, expo, expo-font, @expo/metro-runtime (+29 more)
 
 ### Community 10 - "expo"
-Cohesion: 0.08
-Nodes (25): backgroundColor, backgroundImage, foregroundImage, monochromeImage, adaptiveIcon, predictiveBackGestureEnabled, expo, android (+17 more)
+Cohesion: 0.07
+Nodes (26): backgroundColor, backgroundImage, foregroundImage, monochromeImage, adaptiveIcon, predictiveBackGestureEnabled, expo, android (+18 more)
 
-### Community 11 - "ExpenseScreen.tsx"
-Cohesion: 0.06
-Nodes (65): tesseract.js@^7.0.0, tesseract.js, parse(), validDate(), allocate(), convert(), decimal(), digits (+57 more)
+### Community 11 - "core.test.ts"
+Cohesion: 0.07
+Nodes (43): ref_node_test, validDate(), allocate(), convert(), decimal(), DIGITS, roundHalfUp(), symbol() (+35 more)
+
+### Community 12 - "Tutorials and how-to guides"
+Cohesion: 0.22
+Nodes (8): How to add an AI key, How to plan a trip, How to run it yourself, How to scan a receipt, How to split a bill, How to sync with the phone app, Tutorial: your first month, Tutorials and how-to guides
+
+### Community 13 - "Reference"
+Cohesion: 0.25
+Nodes (7): AI provider API, Environment variables, Reference, Scripts, Source layout, State model, Sync record format
 
 ### Community 16 - "AGENTS.md"
 Cohesion: 0.33
@@ -111,23 +132,24 @@ Cohesion: 0.40
 Nodes (4): expo/tsconfig.base, compilerOptions, strict, extends
 
 ## Knowledge Gaps
-- **8 isolated node(s):** `expo/tsconfig.base`, `EAS build, submit, update`, `Expo Router navigation (src/app)`, `DateBudget site`, `EXPO_PUBLIC_FIREBASE_API_KEY (.env.local)` (+3 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 136 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **137 isolated node(s):** `TABS`, `name`, `slug`, `version`, `orientation` (+132 more)
+  These have ≤1 connection - possible missing edges or undocumented components.
+- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `package.json` to `App.tsx`, `BudgetScreen.tsx`, `ai.ts`, `TripScreen.tsx`, `ExpenseScreen.tsx`, `state.ts`, `ExpenseScreen.tsx`?**
-  _High betweenness centrality (0.050) - this node is a cross-community bridge._
-- **What connects `expo/tsconfig.base`, `EAS build, submit, update`, `Expo Router navigation (src/app)` to the rest of the system?**
-  _8 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `App.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.08470588235294117 - nodes in this community are weakly interconnected._
-- **Why does `react-native` connect `package.json` to `App.tsx`, `BudgetScreen.tsx`, `ai.ts`, `TripScreen.tsx`, `ExpenseScreen.tsx`?**
-  _High betweenness centrality (0.034) - this node is a cross-community bridge._
-- **Should `BudgetScreen.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.061454311454311454 - nodes in this community are weakly interconnected._
-- **Why does `Small()` connect `TripScreen.tsx` to `App.tsx`, `BudgetScreen.tsx`, `ai.ts`, `package.json`, `ExpenseScreen.tsx`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
-- **Should `ai.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.075 - nodes in this community are weakly interconnected._
+- **Why does `PictureButtons()` connect `ExpenseScreen.tsx` to `dependencies`, `PlannedScreen.tsx`?**
+  _High betweenness centrality (0.094) - this node is a cross-community bridge._
+- **Why does `react` connect `dependencies` to `ExpenseScreen.tsx`?**
+  _High betweenness centrality (0.092) - this node is a cross-community bridge._
+- **What connects `TABS`, `name`, `slug` to the rest of the system?**
+  _137 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `ledger.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.0597778169634985 - nodes in this community are weakly interconnected._
+- **Should `PlannedScreen.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.09322033898305085 - nodes in this community are weakly interconnected._
+- **Should `MacrosScreen.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.0560126582278481 - nodes in this community are weakly interconnected._
+- **Should `ExpenseScreen.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.05690285869123425 - nodes in this community are weakly interconnected._

@@ -1,0 +1,25 @@
+{
+  "name": "budgeter",
+  "type": "static",
+  "build": "npm ci && npm run build:web",
+  "output": "dist",
+  "spa_fallback": "index.html",
+  "start": null,
+  "port_env": null,
+  "health": "/",
+  "byo_keys": ["gemini", "openrouter", "anthropic", "openai", "deepseek", "perplexity"],
+  "env_needed": {
+    "EXPO_PUBLIC_FIREBASE_API_KEY": "optional, build-time, public: Budgeter's Firebase browser key (project budgeter-510810, 'Browser key (auto created by Firebase)'), copy from Malcolm's .env.local. Only the shared date budget needs it; without it the date budget stays off and everything else works."
+  },
+  "env_baked": {
+    "EXPO_PUBLIC_GOOGLE_CLIENT_ID": "public, committed in .env; no action needed"
+  },
+  "notes": [
+    "Expo (React Native for Web) static export: one index.html plus /_expo and /assets, all client-side. No server, no database: data lives in the visitor's localStorage and, if they turn on sync, their own Google Sheet.",
+    "AI (receipt reading, macros look up) is bring-your-own key only. The first AI action without a key opens an 'AI key needed' popup; the key is encrypted with WebCrypto in that browser and sent straight to the provider. No owner key exists. Without any key, receipts are read offline by Tesseract in the browser (downloads ~10 MB from a CDN the first time).",
+    "OAuth for the Deployer URL (Google Sheets sync + date budget sign-in): in Google Cloud console > APIs & Services > Credentials (project budgeter-510810), OAuth client 'Budgeter Web' > Authorized JavaScript origins: add the Deployer origin, e.g. https://budgeter.<deployer-domain>. It uses the token (popup) flow, so no redirect URI is needed.",
+    "For the date budget also: Firebase console > Authentication > Settings > Authorized domains: add the Deployer host; and if the Firebase browser key has HTTP-referrer restrictions, add https://budgeter.<deployer-domain>/* to it.",
+    "Without those, the app still runs fully offline; only Connect Google / date budget fail with an origin error.",
+    "Cache: /_expo/** and /assets/** are content-hashed (cache forever); index.html must be no-cache (see firebase.json)."
+  ]
+}

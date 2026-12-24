@@ -23,7 +23,7 @@ interface AppState {
   setup?: Setup                     // country, currency, startDay (1–28), name, avatar, bank {amount, date}
   plans: Record<string, Plan>       // by period key "2026-12": income, lines[], caps, budget?, savingsTarget
   txns: Txn[]                       // expenses: total, category, items[], split (people, method, shares), foreign {currency, amount, rate}, tripId, ...
-  planned: Planned[]                // things to buy later, reserved in their target month
+  planned: Planned[]                // things to buy later; money set aside is reserved in the month you set it aside
   trips: Trip[]                     // costs[] + monthly set-aside from monthlyFrom
   meals: Meal[]; presets: FoodPreset[]; macros: MacroGoals
   categories: string[]; monthlyCategories: string[]

@@ -7,7 +7,7 @@
 3. Open **Budget** and add your **fixed costs** (rent, phone, insurance): they come off the month straight away.
 4. Set a **savings target**. It is kept aside first; the rest is what you can spend.
 5. Optionally set a **monthly budget** lower than everything available.
-6. Back on **Home**, *Left to spend today* is your daily allowance. Spend less today and tomorrow's grows.
+6. Back on **Home**, *Left to spend today* is your daily allowance. What you don't spend is kept as "Saved up this month"; later days keep their own budget.
 7. Log spending with **+ Expense**, or **Scan** a receipt.
 
 ## How to scan a receipt
@@ -49,13 +49,4 @@ The key is encrypted in this browser and sent only to that provider. It is never
 
 ## How to run it yourself
 
-```bash
-git clone https://github.com/nyx-ulrix/budgeter-web
-cd budgeter-web
-npm install
-npx expo start --web
-```
-
-Google sign-in only works on origins listed in the OAuth client (localhost:8081 is). For your own Google Cloud project, make a Web OAuth client, add your origin and put its ID in `.env` as `EXPO_PUBLIC_GOOGLE_CLIENT_ID`. The date budget also needs a Firebase project with Google sign-in and `EXPO_PUBLIC_FIREBASE_API_KEY` in `.env.local`.
-
-To host it: `npm run build:web` and serve `dist/` as a single-page app (unknown paths → `index.html`). `deploy/deployer.json` describes this for the self-hosted Deployer.
+Running, configuring and hosting your own copy are in the [development guide](development.md).

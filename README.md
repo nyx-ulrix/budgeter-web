@@ -42,7 +42,7 @@ Full walkthrough video: [docs/media/budgeter-web-demo.mp4](docs/media/budgeter-w
 - **Bill splitting** for up to 8 people: equal, exact, percent, shares or by item, with who owes whom and paid-back tracking.
 - **Trips** with planned costs and a monthly set-aside, and **planned purchases** you put money aside for. What you set aside comes off the current month.
 - **Macros:** meals from food expenses, presets, AI look-up per 100 g with portions, 7 and 30-day reports.
-- **Shared date budget** with a partner, shared with the phone app and the DateBudget site.
+- **Shared date budget** with a partner, shared with the phone app.
 - **Google Sheets sync** with the Android app: one spreadsheet, a readable tab per month and a hidden `_sync` tab.
 - **Your own AI key:** Gemini, OpenRouter, Claude, OpenAI, DeepSeek, Perplexity or any OpenAI-compatible server. The first AI action without a key asks for one, then carries on.
 
@@ -83,7 +83,7 @@ flowchart LR
     ui --> ocr["ocr/scanner.tsx<br/>Tesseract.js"]
 ```
 
-Everything runs in the page; there is no Budgeter server. The whole system, with the phone app and the DateBudget site, is drawn in the [Budgeter README](https://github.com/nyx-ulrix/budgeter#system-diagram).
+Everything runs in the page; there is no Budgeter server. The whole system, with the phone app, is drawn in the [Budgeter README](https://github.com/nyx-ulrix/budgeter#system-diagram).
 
 ## Data flow
 
@@ -138,7 +138,7 @@ No account or key is needed to use the planner itself. More in the [development 
 | Name | Where | Needed for |
 |---|---|---|
 | `EXPO_PUBLIC_GOOGLE_CLIENT_ID` | `.env` (committed; a public OAuth client ID) | Google Sheets sync and sign-in |
-| `EXPO_PUBLIC_FIREBASE_API_KEY` | `.env.local` (not committed; restricted to the Budgeter and DateBudget sites) | Shared date budget only |
+| `EXPO_PUBLIC_FIREBASE_API_KEY` | `.env.local` (not committed; restricted to approved sites) | Shared date budget only |
 
 AI keys are not part of the configuration. Each visitor adds their own in the app; they are encrypted in that browser and never synced.
 

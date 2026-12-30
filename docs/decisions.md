@@ -76,7 +76,7 @@ The main technical choices in Budgeter Web, written up on 24 December 2026 from 
 
 - **Context.** The date budget began in a separate Firebase project with its own key and sign-in. The first version had that key in the source; the same day it was moved to `.env.local` and the old key was revoked.
 - **Decision.** Since 17 October the data is in Budgeter's Firebase project, and the Google token from the Sheets sign-in also opens the date budget. The web key is supplied at build time.
-- **Trade-off.** One sign-in covers everything. A build without the key has no date budget. The Firestore rules are in the private DateBudget repository.
+- **Trade-off.** One sign-in covers everything. A build without the key has no date budget. The Firestore rules are set in the Firebase project, not in this repository.
 
 ## ADR 9: A small navigation stack instead of a library
 

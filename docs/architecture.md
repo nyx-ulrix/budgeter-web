@@ -1,6 +1,6 @@
 # Architecture
 
-Budgeter Web is a static single-page app. The whole budget is one JSON object in the browser; Google Sheets sync, the shared date budget and AI reading are optional calls made straight from the page. There is no Budgeter server. The phone app, the DateBudget site and the outside services are drawn in the [Android app's architecture document](https://github.com/nyx-ulrix/budgeter/blob/main/docs/architecture.md). The reasons behind the design are in the [decision records](decisions.md).
+Budgeter Web is a static single-page app. The whole budget is one JSON object in the browser; Google Sheets sync, the shared date budget and AI reading are optional calls made straight from the page. There is no Budgeter server. The phone app and the outside services are drawn in the [Android app's architecture document](https://github.com/nyx-ulrix/budgeter/blob/main/docs/architecture.md). The reasons behind the design are in the [decision records](decisions.md).
 
 ## Modules
 
